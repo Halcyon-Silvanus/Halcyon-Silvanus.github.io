@@ -6,7 +6,8 @@
 
 ## 修改内容
 
-- 在 `index.html` 中修改基本信息、邮箱、研究方向和教育经历。请同步更新带有 `lang="zh-CN"` 和 `lang="en"` 的中英文内容。
+- 在 `index.html` 中修改基本信息、邮箱、教育经历和研究方向。教育经历按时间倒序排列。请同步更新带有 `lang="zh-CN"` 和 `lang="en"` 的中英文内容。
+- 在 `#outputs`（研究成果）和 `#honors`（荣誉与称号）中，用实际条目替换 `<p class="pending">` 段落，保留对应的标题和导航锚点。
 - `assets/style.css` 定义排版、配色和不同屏幕宽度下的布局。`assets/site.js` 处理导航、语言和主题切换。
 - `assets/landscape.js` 在 Canvas 中绘制首页的数学曲面。它是装饰性示意图，不代表实验数据。
 - `about.html` 和 `about/index.html` 将旧版链接引导至首页。旧版头像保留在 `images/chat_image.jpg`。

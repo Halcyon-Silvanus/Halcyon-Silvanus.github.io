@@ -109,7 +109,7 @@ h1 span { font-weight: 500; }
 .role { font-weight: 550; font-size: clamp(16px, 1.34vw, 19px); line-height: 1.62; }
 .middot { padding-inline: .6em; color: var(--soft); }
 .role:lang(en) { line-height: 1.52; max-width: 24em; }
-.contact, .contact a, footer a, .location { display: flex; align-items: center; }
+.contact, .contact a, footer a { display: flex; align-items: center; }
 .contact { margin-top: 26px; gap: 24px; }
 .contact a { min-height: 40px; gap: 10px; font-size: 15px; font-weight: 500; }
 .out { width: 14px; height: 14px; margin-left: -4px; color: var(--soft); }
@@ -131,15 +131,45 @@ html[lang="en"] h2 { font: 525 36px/1.1 var(--serif); letter-spacing: -.03em; }
 .diagram .tint { fill: currentColor; fill-opacity: .09; }
 h3 { font-size: 19px; line-height: 1.5; font-weight: 600; letter-spacing: -.012em; }
 .block p { color: var(--body); margin-top: 9px; line-height: 1.8; font-size: 15px; text-wrap: pretty; }
-.school, footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.location, footer { color: var(--soft); font-size: 14px; }
+.timeline { list-style: none; padding: 0; margin: 36px 0 0; --dates: clamp(170px, 15vw, 206px); }
+.timeline li { position: relative; display: grid; grid-template-columns: var(--dates) 1fr; align-items: baseline; }
+.timeline li:not(:last-child) { padding-bottom: 30px; }
+.timeline li:not(:last-child)::before {
+  position: absolute;
+  content: "";
+  top: 14px;
+  left: var(--dates);
+  height: 100%;
+  width: 1px;
+  background: var(--rule);
+}
+.timeline li::after {
+  position: absolute;
+  content: "";
+  top: 10px;
+  left: calc(var(--dates) - 4px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--soft);
+  background: var(--paper);
+  box-shadow: 0 0 0 5px var(--paper);
+}
+.timeline li:first-child::after { border-color: var(--blue); background: var(--blue); }
+.period { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 15px; color: var(--soft); }
+.timeline li:first-child .period { color: var(--blue); font-weight: 550; }
+.school { padding-left: 34px; }
+.school p { margin-top: 5px; }
+.program { display: inline-block; }
+.program::before { content: "·"; padding-inline: .7em; color: var(--soft); }
+.school .program:lang(en) { display: block; }
+.program:lang(en)::before { display: none; }
+.block:has(.pending) { display: flex; align-items: center; justify-content: space-between; padding-block: 40px; }
+.block .pending { margin: 0; color: var(--soft); font-size: 14px; }
 .out { transition: transform .2s; }
 a:hover .out { color: var(--blue); transform: translate(2px,-2px); }
-.school { margin-top: 34px; align-items: baseline; }
-.school p + p { margin-top: 2px; }
-.location { gap: 6px; white-space: nowrap; }
-.location svg, footer svg { width: 16px; height: 16px; }
-footer { border-top: 1px solid var(--rule); padding-block: 26px 36px; font-size: 13px; }
+footer svg { width: 16px; height: 16px; }
+footer { display: flex; align-items: center; justify-content: space-between; color: var(--soft); border-top: 1px solid var(--rule); padding-block: 26px 36px; font-size: 13px; }
 footer a { gap: 7px; min-height: 36px; }
 
 @media (max-width: 1050px) {
@@ -150,6 +180,10 @@ footer a { gap: 7px; min-height: 36px; }
   .contact { gap: 16px; }
   .contact a { font-size: 14px; }
   .interests article { padding-inline: 26px; column-gap: 16px; }
+}
+@media (max-width: 920px) {
+  .program { display: block; }
+  .program::before { display: none; }
 }
 @media (max-width: 800px) {
   :root { --bar: 66px; }
@@ -205,11 +239,20 @@ footer a { gap: 7px; min-height: 36px; }
   .interests article { grid-template-columns: 40px 1fr; column-gap: 17px; border: 0; padding: 0; }
   .diagram { width: 35px; height: 35px; margin: 1px 0 0; }
   .block p { margin-top: 6px; }
-  .school { flex-direction: column; margin-top: 24px; }
-  .location { font-size: 13px; }
+  .timeline { --dates: 5px; margin-top: 28px; }
+  .timeline li { display: block; padding-left: 28px; }
+  .timeline li:not(:last-child) { padding-bottom: 24px; }
+  .timeline li::after { top: 5px; }
+  .timeline li:not(:last-child)::before { top: 9px; }
+  .period { font-size: 13px; line-height: 19px; }
+  .school { padding: 6px 0 0; }
+  .school p { margin-top: 4px; }
+  .block:has(.pending) { display: block; padding-block: 30px; }
+  .block .pending { margin-top: 14px; font-size: 13px; }
   footer { padding: 18px 0; }
 }
 @media (max-width: 355px) {
+  html[lang="zh-CN"] .section-en { letter-spacing: .05em; }
   .contact { gap: 10px; }
   .role { text-wrap: balance; }
   .contact .out { display: none; }
