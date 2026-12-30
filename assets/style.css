@@ -11,6 +11,13 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url(./fonts/noto-serif-sc-name.woff2) format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+5609, U+6587;
+}
 :root {
   color-scheme: light;
   --paper: #fff;
@@ -68,7 +75,7 @@ svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.8; fill: 
   letter-spacing: -.09em;
   padding: 8px 4px 0 0;
 }
-.brand span, h1 span { color: var(--blue); }
+.brand span, h1 .dot { color: var(--blue); }
 nav { gap: clamp(24px, 3vw, 44px); }
 nav a { position: relative; color: var(--body); font-size: 15px; line-height: 40px; font-weight: 500; }
 nav a[aria-current] { color: var(--blue); }
@@ -94,18 +101,22 @@ nav a[aria-current]::after { transform: scaleX(1); }
 #language:hover span { color: var(--blue); }
 #theme, #toggle { width: 36px; margin-inline: -8px; }
 
-.hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: 464px; padding-block: 74px; }
-.bio { width: 47%; }
-.alias { display: flex; align-items: center; gap: 13px; font-size: 12px; font-weight: 620; letter-spacing: .18em; text-transform: uppercase; color: var(--blue); }
+.hero { display: grid; grid-template-columns: 45% 52%; gap: 3%; align-items: center; padding-block: clamp(48px, 4.5vw, 68px); }
+.alias { display: flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 540; letter-spacing: .035em; color: var(--blue); }
 .alias::before { content: ""; height: 2px; width: 30px; background: var(--blue); }
 h1 {
-  margin: 29px 0 12px -.035em;
-  font: 475 clamp(80px, 7.6vw, 108px)/.99 var(--serif);
-  font-optical-sizing: auto;
-  letter-spacing: -.045em;
-  word-spacing: .055em;
+  display: flex;
+  align-items: baseline;
+  gap: .32em;
+  font-size: clamp(62px, 5.8vw, 82px);
+  line-height: 1.12;
+  margin: 19px 0 22px -.035em;
+  white-space: nowrap;
 }
-h1 span { font-weight: 500; }
+.han { font-family: "Noto Serif SC", "Songti SC", SimSun, serif; font-weight: 600; letter-spacing: .035em; }
+.latin { font: 475 .68em/1 var(--serif); letter-spacing: -.04em; word-spacing: .045em; }
+html[lang="en"] .latin { order: -1; font-size: 1em; }
+html[lang="en"] .han { font-size: .48em; }
 .role { font-weight: 550; font-size: clamp(16px, 1.34vw, 19px); line-height: 1.62; }
 .middot { padding-inline: .6em; color: var(--soft); }
 .role:lang(en) { line-height: 1.52; max-width: 24em; }
@@ -113,8 +124,10 @@ h1 span { font-weight: 500; }
 .contact { margin-top: 26px; gap: 24px; }
 .contact a { min-height: 40px; gap: 10px; font-size: 15px; font-weight: 500; }
 .out { width: 14px; height: 14px; margin-left: -4px; color: var(--soft); }
-.art { position: absolute; right: -6%; width: 62%; top: 50%; transform: translateY(-50%); aspect-ratio: 1.56; z-index: -1; }
-#terrain { width: 100%; height: 100%; display: block; }
+.art { width: 100%; aspect-ratio: 1.78; }
+.art > :not([hidden]) { width: 100%; height: 100%; display: block; }
+#campus { object-fit: cover; object-position: 50% 78%; border-radius: 7px; }
+html[data-theme="dark"] #campus { filter: brightness(.84); }
 
 .block { border-top: 1px solid var(--rule); padding: 53px 0 62px; }
 h2 { display: flex; align-items: baseline; gap: 18px; font-weight: 650; font-size: 26px; line-height: 1.36; }
@@ -174,9 +187,9 @@ footer a { gap: 7px; min-height: 36px; }
 
 @media (max-width: 1050px) {
   :root { --side: 6vw; }
-  .hero { min-height: 410px; padding-block: 60px; }
-  .bio { width: 50%; }
-  .art { width: 57%; right: -5%; }
+  .hero { grid-template-columns: 48% 49%; }
+  .art { aspect-ratio: 1.5; }
+  h1 { font-size: 6.4vw; }
   .contact { gap: 16px; }
   .contact a { font-size: 14px; }
   .interests article { padding-inline: 26px; column-gap: 16px; }
@@ -191,10 +204,9 @@ footer a { gap: 7px; min-height: 36px; }
   nav a { font-size: 14px; }
   .tools { gap: 14px; margin-left: 24px; }
   .tools::before { margin-right: 4px; }
-  .bio { width: 53%; }
-  .art { right: -6%; width: 54%; }
   .role { font-size: 15px; }
-  h1 { font-size: 74px; }
+  .contact { gap: 11px; }
+  .contact a { gap: 7px; font-size: 13px; }
   .interests article { padding-inline: 19px; }
   .block p { font-size: 14px; }
   h3 { font-size: 17px; }
@@ -220,17 +232,16 @@ footer a { gap: 7px; min-height: 36px; }
   }
   nav.open { display: flex; }
   nav a { font-size: clamp(12px, 3.55vw, 15px); }
-  .hero { padding: 52px 0 12px; display: block; min-height: 0; }
-  .bio { width: 100%; }
-  .alias { font-size: 10.5px; gap: 10px; }
+  .hero { grid-template-columns: 1fr; gap: 32px; padding: 26px 0 34px; }
+  .alias { font-size: 12px; gap: 9px; }
   .alias::before { width: 24px; }
-  h1 { margin: 24px 0 9px -.035em; font-size: clamp(66px, 18vw, 86px); }
+  h1 { margin: 14px 0 17px -.035em; font-size: clamp(48px, 14.8vw, 72px); }
   .role { font-size: clamp(14px,3.85vw,17px); }
   .middot { padding-inline: .4em; }
   .contact { margin-top: 15px; gap: clamp(10px, 3.6vw, 21px); }
   .contact a { font-size: clamp(12px, 3.55vw, 15px); gap: 7px; }
   .contact svg:not(.out) { width: 18px; height: 18px; }
-  .art { position: relative; width: min(111%, 490px); left: 50%; top: auto; transform: translateX(-50%); margin-block: 10px 0; }
+  .art { grid-row: 1; aspect-ratio: 1.94; }
   .block { padding: 36px 0 40px; }
   h2 { font-size: 22px; gap: 12px; }
   html[lang="zh-CN"] .section-en { font-size: 10px; letter-spacing: .1em; }
