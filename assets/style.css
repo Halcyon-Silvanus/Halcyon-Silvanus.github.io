@@ -111,10 +111,34 @@ h1 {
 .contact { margin-top: 26px; gap: 24px; }
 .contact a { min-height: 40px; gap: 10px; font-size: 15px; font-weight: 500; }
 .out { width: 14px; height: 14px; margin-left: -4px; color: var(--soft); }
-.art { width: 100%; aspect-ratio: 1.78; }
-.art > :not([hidden]) { width: 100%; height: 100%; display: block; }
-#campus { object-fit: cover; object-position: 50% 78%; border-radius: 7px; }
-html[data-theme="dark"] #campus { filter: brightness(.84); }
+.art { position: relative; width: 100%; aspect-ratio: 1.78; border-radius: 7px; overflow: hidden; }
+.photos, .photos img, #terrain { position: absolute; inset: 0; width: 100%; height: 100%; }
+.photos { cursor: zoom-in; touch-action: pan-y pinch-zoom; background: #23344b; }
+.photos img { object-fit: cover; transition: opacity .65s ease; }
+.photos img[aria-hidden] { opacity: 0; }
+#campus { object-position: 28% center; }
+html[data-theme="dark"] .photos { filter: brightness(.88); }
+.photo-bar:not([hidden]) {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  padding: 40px 10px 9px 20px;
+  color: white;
+  background: linear-gradient(transparent, rgb(7 16 33 / 70%));
+  pointer-events: none;
+}
+.caption { margin-right: auto; font-size: 13px; font-weight: 500; letter-spacing: .05em; text-shadow: 0 1px 4px #111; }
+.photo-bar button:not([hidden]) { pointer-events: auto; touch-action: manipulation; display: grid; place-items: center; width: 34px; height: 38px; }
+.photo-bar button:hover { color: white; background: rgb(255 255 255 / 16%); border-radius: 5px; }
+.art :focus-visible { outline-color: white; outline-offset: -3px; }
+.photo-bar svg { width: 17px; height: 17px; }
+.photo-bar .slide:not([hidden]) { width: 24px; }
+.slide::before { content: ""; width: 6px; height: 6px; border-radius: 4px; background: rgb(255 255 255 / 60%); transition: width .25s; }
+.slide[aria-current]::before { width: 18px; background: white; }
+.pause { stroke-width: 3; }
+.play { fill: currentColor; stroke: none; }
+#playback:not(.paused) .play, #playback.paused .pause { display: none; }
 
 .block { border-top: 1px solid var(--rule); padding: 53px 0 62px; }
 h2 { display: flex; align-items: baseline; gap: 18px; font-weight: 650; font-size: 26px; line-height: 1.36; }
@@ -229,6 +253,9 @@ footer a { gap: 7px; min-height: 36px; }
   .contact a { font-size: clamp(12px, 3.55vw, 15px); gap: 7px; }
   .contact svg:not(.out) { width: 18px; height: 18px; }
   .art { grid-row: 1; aspect-ratio: 1.94; }
+  .photo-bar:not([hidden]) { padding: 26px 5px 3px 13px; }
+  .caption { font-size: 12px; letter-spacing: 0; }
+  .photo-bar button:not([hidden]) { width: 31px; }
   .block { padding: 36px 0 40px; }
   h2 { font-size: 22px; gap: 12px; }
   html[lang="zh-CN"] .section-en { font-size: 10px; letter-spacing: .1em; }

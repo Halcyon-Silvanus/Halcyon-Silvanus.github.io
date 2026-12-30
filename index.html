@@ -14,8 +14,8 @@
       if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="./assets/style.css?v=5">
-  <script defer src="./assets/site.js?v=5"></script>
+  <link rel="stylesheet" href="./assets/style.css?v=6">
+  <script defer src="./assets/site.js?v=6"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -71,8 +71,32 @@
           <a href="https://github.com/Halcyon-Silvanus" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="out" aria-hidden="true"><use href="#outward"/></svg></a>
         </div>
       </div>
-      <div class="art">
-        <img id="campus" src="./images/cumt.jpg" width="1280" height="960" fetchpriority="high" alt="中国矿业大学校名石与校园建筑">
+      <div class="art" role="group" aria-label="中国矿业大学南湖校区风光">
+        <a class="photos" href="./images/nanhu.jpg" target="_blank" rel="noopener" title="查看原图">
+          <img id="campus" src="./images/nanhu-2048.webp" srcset="./images/nanhu-3840.webp 2x"
+               width="2048" height="603" fetchpriority="high" alt="中国矿业大学南湖校区航拍"
+               data-en="Aerial view of Nanhu Campus, China University of Mining and Technology">
+          <img src="./images/gate.jpg" width="1324" height="690" fetchpriority="low" aria-hidden="true"
+               alt="中国矿业大学南湖校区正门与日晷" data-en="The main gate and sundial at Nanhu Campus">
+          <img src="./images/library.jpg" width="1820" height="790" fetchpriority="low" aria-hidden="true"
+               alt="夜幕下的南湖校区图书馆与湖面倒影" data-en="Nanhu Campus Library reflected in the lake at dusk">
+        </a>
+        <div class="photo-bar" hidden>
+          <span class="caption" aria-live="off"></span>
+          <button type="button" id="previous" aria-label="上一张">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+          </button>
+          <button type="button" class="slide" data-zh="南湖校区" data-en="Nanhu Campus" aria-current="true"></button>
+          <button type="button" class="slide" data-zh="南湖校区正门" data-en="Main Gate"></button>
+          <button type="button" class="slide" data-zh="南湖校区图书馆" data-en="Library"></button>
+          <button type="button" id="next" aria-label="下一张">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+          <button type="button" id="playback" aria-label="暂停轮播">
+            <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+            <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 12 8-12 8Z"/></svg>
+          </button>
+        </div>
         <canvas id="terrain" aria-hidden="true" hidden></canvas>
       </div>
     </section>
