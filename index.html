@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Wen Jay (Halcyon Silvanus) · 中国矿业大学数据科学与大数据技术本科生。Research interests in language models, retrieval-augmented generation and data analysis.">
+  <title>Wen Jay · 个人学术主页</title>
+  <link rel="canonical" href="https://halcyon-silvanus.github.io/">
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <script>
+    try {
+      if (localStorage.getItem('lang') === 'en') document.documentElement.lang = 'en';
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./assets/style.css">
+  <script defer src="./assets/site.js"></script>
+  <script defer src="./assets/landscape.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="outward" viewBox="0 0 24 24">
+      <path d="M5 19 19 5M6 5h13v13"/>
+    </symbol>
+    <symbol id="envelope" viewBox="0 0 24 24">
+      <rect x="2" y="4.5" width="20" height="15" rx="2.5"/>
+      <path d="m3 6 7.9 6.1q1.1.9 2.2 0L21 6"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.18c-3.22.7-3.9-1.38-3.9-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.19 1.19a11 11 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.07a4.52 4.52 0 0 1 1.19 3.11c0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.07.79 2.15v3.23c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+  </svg>
+  <header class="header">
+    <div class="wrap bar">
+      <a href="#about" class="brand" aria-label="Wen Jay">WJ<span>.</span></a>
+      <nav id="menu">
+        <a href="#about" aria-current="location"><span lang="zh-CN">关于我</span><span lang="en">About</span></a>
+        <a href="#research"><span lang="zh-CN">研究兴趣</span><span lang="en">Research</span></a>
+        <a href="#projects"><span lang="zh-CN">精选项目</span><span lang="en">Projects</span></a>
+        <a href="#education"><span lang="zh-CN">教育经历</span><span lang="en">Education</span></a>
+      </nav>
+      <div class="tools">
+        <button id="language" aria-label="Switch to English">
+          <span class="zh">中</span><span class="slash">/</span><span class="en">EN</span>
+        </button>
+        <button id="theme" aria-label="切换至深色模式">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.15A9.3 9.3 0 0 1 9.85 3.2a9.1 9.1 0 1 0 10.95 10.95Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg>
+        </button>
+        <button id="toggle" aria-label="菜单" aria-controls="menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="about" aria-labelledby="name">
+      <div class="bio">
+        <p class="alias">Halcyon Silvanus</p>
+        <h1 id="name">Wen Jay<span>.</span></h1>
+        <p class="role" lang="zh-CN">中国矿业大学<span class="middot">·</span>数据科学与大数据技术本科生</p>
+        <p class="role" lang="en">Data Science undergraduate at China University of Mining and Technology</p>
+        <p class="intro" lang="zh-CN">我对大语言模型和数据分析感兴趣，尤其关注模型如何从长文档和表格中找到证据，并在回答中标明出处。</p>
+        <p class="intro" lang="en">I’m interested in language models and data analysis, particularly how models can ground their answers in evidence from long documents and tables.</p>
+        <div class="contact">
+          <a href="mailto:wen345586@163.com"><svg aria-hidden="true"><use href="#envelope"/></svg>wen345586@163.com</a>
+          <span class="divider"></span>
+          <a href="https://github.com/Halcyon-Silvanus" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="out" aria-hidden="true"><use href="#outward"/></svg></a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <canvas id="terrain"></canvas>
+      </div>
+    </section>
+
+    <section class="block" id="research" aria-labelledby="interests-title">
+      <h2 id="interests-title"><span lang="zh-CN">研究兴趣</span><span class="section-en">Research Interests</span></h2>
+      <div class="interests">
+        <article>
+          <svg viewBox="0 0 48 48" class="diagram" aria-hidden="true">
+            <path d="m6 15 17-9 18 9v18l-18 9-17-9zm0 0 17 9 18-9M23 6v36m0-18L6 33m17-9 18 9"/>
+            <path class="light" d="m6 15 35 18M6 33l35-18M23 6l18 27M6 33 23 6"/>
+            <g><circle cx="6" cy="15" r="3"/><circle cx="6" cy="33" r="3"/><circle cx="23" cy="6" r="3"/><circle cx="41" cy="15" r="3"/><circle cx="41" cy="33" r="3"/><circle cx="23" cy="42" r="3"/><circle class="solid" cx="23" cy="24" r="4"/></g>
+          </svg>
+          <h3><span lang="zh-CN">大语言模型应用</span><span lang="en">Language Models</span></h3>
+          <p lang="zh-CN">探索如何让语言模型调用工具，在多轮任务中保留关键上下文。</p>
+          <p lang="en">How language models use tools and retain the context they need across multiple steps.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 48 48" class="diagram" aria-hidden="true">
+            <path d="m4 15 20-10 20 10-20 10zM4 24l20 10 20-10M4 33l20 10 20-10"/>
+            <path class="light" d="m4 24 9-4.5M4 33l9-4.5M35 19.5l9 4.5M35 28.5l9 4.5M24 25v18M4 15v18m40-18v18"/>
+            <path class="tint" d="m4 15 20-10 20 10-20 10z"/>
+            <path d="m14 15 10-5m-5 8 10-5"/>
+          </svg>
+          <h3><span lang="zh-CN">检索增强生成</span><span lang="en">Retrieval &amp; Generation</span></h3>
+          <p lang="zh-CN">研究文档切分、语义检索与重排序，让答案能够追溯到原文。</p>
+          <p lang="en">How chunking, semantic search and reranking help trace generated answers back to their sources.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 48 48" class="diagram" aria-hidden="true">
+            <path class="light" d="M6 6v35h38M6 32h36M6 22h36M6 12h36"/>
+            <path d="M6 41h38M6 5v36m4-8 10-10 8 3L41 9"/>
+            <g><circle cx="10" cy="33" r="2.8"/><circle cx="20" cy="23" r="2.8"/><circle cx="28" cy="26" r="2.8"/><circle cx="41" cy="9" r="3" class="solid"/></g>
+            <path class="light" d="M41 12v29M28 29v12m-8-15v15"/>
+          </svg>
+          <h3><span lang="zh-CN">数据分析</span><span lang="en">Data Analysis</span></h3>
+          <p lang="zh-CN">结合统计方法与可视化，从表格数据中识别趋势、异常与关联。</p>
+          <p lang="en">Using statistics and visualization to identify trends, anomalies and relationships in tabular data.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="projects" aria-labelledby="projects-title">
+      <div class="heading-row">
+        <h2 id="projects-title"><span lang="zh-CN">精选项目</span><span class="section-en"><span class="selected">Selected </span>Projects</span></h2>
+        <a class="more" href="https://github.com/Halcyon-Silvanus?tab=repositories" target="_blank" rel="noopener noreferrer">
+          <span lang="zh-CN">全部仓库</span><span lang="en">All repositories</span><svg class="out" aria-hidden="true"><use href="#outward"/></svg>
+        </a>
+      </div>
+      <a class="project" href="https://github.com/Halcyon-Silvanus/OB_powercontext" target="_blank" rel="noopener noreferrer">
+        <time datetime="2026">2026</time>
+        <div>
+          <h3>PowerContext <span lang="zh-CN">· 文档证据检索</span><span lang="en">· Document Retrieval</span></h3>
+          <p lang="zh-CN">针对财务报表问答，改进 PDF 章节识别与页面检索，保留完整页面供读者核对。</p>
+          <p lang="en">Improved section detection and retrieval for financial reports, preserving full PDF pages so readers can check the evidence.</p>
+        </div>
+        <span class="stack">Python · RAG</span>
+        <svg aria-hidden="true"><use href="#outward"/></svg>
+      </a>
+      <a class="project" href="https://github.com/Halcyon-Silvanus/go-vue-project" target="_blank" rel="noopener noreferrer">
+        <time datetime="2025">2025</time>
+        <div>
+          <h3>Go + Vue <span lang="zh-CN">· 后台管理系统</span><span lang="en">· Admin Dashboard</span></h3>
+          <p lang="zh-CN">用 Vue 构建管理界面，以 Gin 和 GORM 实现后端接口，使用 MySQL 和 Redis 管理数据。</p>
+          <p lang="en">A Vue dashboard backed by a Go API built with Gin and GORM, with MySQL and Redis for storage.</p>
+        </div>
+        <span class="stack">Go · Vue</span>
+        <svg aria-hidden="true"><use href="#outward"/></svg>
+      </a>
+    </section>
+
+    <section class="block" id="education" aria-labelledby="education-title">
+      <h2 id="education-title"><span lang="zh-CN">教育经历</span><span class="section-en">Education</span></h2>
+      <div class="school">
+        <div lang="zh-CN">
+          <h3>中国矿业大学</h3>
+          <p>计算机科学与技术学院 / 人工智能学院</p>
+          <p>数据科学与大数据技术 · 本科在读</p>
+        </div>
+        <div lang="en">
+          <h3>China University of Mining and Technology</h3>
+          <p>School of Computer Science and Technology / School of Artificial Intelligence</p>
+          <p>Data Science and Big Data Technology · Undergraduate</p>
+        </div>
+        <span class="location">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span lang="zh-CN">中国 · 江苏徐州</span><span lang="en">Xuzhou, China</span>
+        </span>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© <span id="year">2026</span> Wen Jay</span>
+    <a href="#about"><span lang="zh-CN">回到顶部</span><span lang="en">Back to top</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a>
+  </footer>
+</body>
+</html>
