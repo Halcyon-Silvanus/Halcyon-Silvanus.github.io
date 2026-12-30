@@ -11,13 +11,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Noto Serif SC";
-  src: url(./fonts/noto-serif-sc-name.woff2) format("woff2");
-  font-weight: 600;
-  font-display: swap;
-  unicode-range: U+5609, U+6587;
-}
 :root {
   color-scheme: light;
   --paper: #fff;
@@ -105,18 +98,12 @@ nav a[aria-current]::after { transform: scaleX(1); }
 .alias { display: flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 540; letter-spacing: .035em; color: var(--blue); }
 .alias::before { content: ""; height: 2px; width: 30px; background: var(--blue); }
 h1 {
-  display: flex;
-  align-items: baseline;
-  gap: .32em;
-  font-size: clamp(62px, 5.8vw, 82px);
-  line-height: 1.12;
-  margin: 19px 0 22px -.035em;
+  font: 475 clamp(70px, 7.2vw, 100px)/1 var(--serif);
+  letter-spacing: -.04em;
+  word-spacing: .045em;
+  margin: 29px 0 12px -.035em;
   white-space: nowrap;
 }
-.han { font-family: "Noto Serif SC", "Songti SC", SimSun, serif; font-weight: 600; letter-spacing: .035em; }
-.latin { font: 475 .68em/1 var(--serif); letter-spacing: -.04em; word-spacing: .045em; }
-html[lang="en"] .latin { order: -1; font-size: 1em; }
-html[lang="en"] .han { font-size: .48em; }
 .role { font-weight: 550; font-size: clamp(16px, 1.34vw, 19px); line-height: 1.62; }
 .middot { padding-inline: .6em; color: var(--soft); }
 .role:lang(en) { line-height: 1.52; max-width: 24em; }
@@ -189,7 +176,7 @@ footer a { gap: 7px; min-height: 36px; }
   :root { --side: 6vw; }
   .hero { grid-template-columns: 48% 49%; }
   .art { aspect-ratio: 1.5; }
-  h1 { font-size: 6.4vw; }
+  h1 { font-size: 8vw; }
   .contact { gap: 16px; }
   .contact a { font-size: 14px; }
   .interests article { padding-inline: 26px; column-gap: 16px; }
@@ -235,7 +222,7 @@ footer a { gap: 7px; min-height: 36px; }
   .hero { grid-template-columns: 1fr; gap: 32px; padding: 26px 0 34px; }
   .alias { font-size: 12px; gap: 9px; }
   .alias::before { width: 24px; }
-  h1 { margin: 14px 0 17px -.035em; font-size: clamp(48px, 14.8vw, 72px); }
+  h1 { margin: 22px 0 9px -.035em; font-size: clamp(54px, 18vw, 80px); }
   .role { font-size: clamp(14px,3.85vw,17px); }
   .middot { padding-inline: .4em; }
   .contact { margin-top: 15px; gap: clamp(10px, 3.6vw, 21px); }

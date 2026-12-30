@@ -22,7 +22,7 @@
   function labels() {
     const en = root.lang === 'en';
     const dark = root.dataset.theme === 'dark';
-    document.title = en ? 'Wen Jay 文嘉 · Academic Homepage' : '文嘉 Wen Jay · 个人学术主页';
+    document.title = en ? 'Wen Jay · Academic Homepage' : 'Wen Jay · 个人学术主页';
     campus.alt = en ? 'Campus and entrance sign at China University of Mining and Technology' : '中国矿业大学校名石与校园建筑';
     language.setAttribute('aria-label', en ? '切换为中文' : 'Switch to English');
     theme.setAttribute('aria-label', en

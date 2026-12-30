@@ -1,8 +1,8 @@
-# 文嘉 Wen Jay · 个人学术主页
+# Wen Jay · 个人学术主页
 
 [访问主页](https://halcyon-silvanus.github.io/) · [查看改版前的源码](https://github.com/Halcyon-Silvanus/Halcyon-Silvanus.github.io/tree/49a555ee1bf38573d89466f102fe0b170942c1db)
 
-文嘉（Wen Jay），笔名臻林（HalcyonSilvanus），中国矿业大学数据科学与大数据技术专业本科生。首页提供中文和英文两种语言，支持深浅色切换。浏览器在本地保存语言和主题偏好。
+Wen Jay，笔名臻林（HalcyonSilvanus），中国矿业大学数据科学与大数据技术专业本科生。首页提供中文和英文两种语言，支持深浅色切换。浏览器在本地保存语言和主题偏好。
 
 ## 修改内容
 
@@ -22,4 +22,4 @@
 
 校园照片由 H2v5o68z 于 2024 年 4 月 6 日拍摄，来自 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:China_University_of_Mining_and_Technology.jpg)，以 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 发布。本站使用 1280 像素宽的版本，由浏览器按屏幕比例显示。
 
-本站托管 [Newsreader](assets/fonts/newsreader-LICENSE.txt)、[Inter](assets/fonts/inter-LICENSE.txt) 和 [Noto Serif SC](assets/fonts/noto-serif-sc-LICENSE.txt) 字体。Noto Serif SC 仅包含“文嘉”两个字。旧版基于 [AcadHomepage](https://github.com/RayeRen/acad-homepage.github.io)，保留了原有的 [MIT 许可](LICENSE) 和 Git 历史。
+本站托管 [Newsreader](assets/fonts/newsreader-LICENSE.txt) 和 [Inter](assets/fonts/inter-LICENSE.txt) 字体。旧版基于 [AcadHomepage](https://github.com/RayeRen/acad-homepage.github.io)，保留了原有的 [MIT 许可](LICENSE) 和 Git 历史。
