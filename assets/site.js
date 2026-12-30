@@ -54,10 +54,10 @@
     const top = header.offsetHeight + 40;
     let active = sections.findLastIndex(section => section.getBoundingClientRect().top <= top);
     // Several of the short sections can share the same final scroll position.
-    if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) {
+    if (window.scrollY + window.innerHeight >= root.scrollHeight - 2) {
       const target = links.findIndex(link => link.hash === location.hash);
       active = target >= 0 && sections[target].getBoundingClientRect().top >= top - 42
-        ? target : sections.length - 1;
+        ? target : window.scrollY > 0 ? sections.length - 1 : 0;
     }
     links.forEach((link, i) => {
       if (i === Math.max(active, 0)) link.setAttribute('aria-current', 'location');

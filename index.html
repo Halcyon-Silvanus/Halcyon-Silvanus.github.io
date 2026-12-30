@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Wen Jay (Halcyon Silvanus) · 中国矿业大学数据科学与大数据技术本科生。Research interests in language models, retrieval-augmented generation and data analysis.">
+  <meta name="description" content="Wen Jay (Halcyon Silvanus) · 中国矿业大学数据科学与大数据技术本科生。研究方向为检索增强生成（RAG）与 Agent-Skill 工作流开发。">
   <title>Wen Jay · 个人学术主页</title>
   <link rel="canonical" href="https://halcyon-silvanus.github.io/">
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
@@ -14,8 +14,8 @@
       if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="./assets/style.css">
-  <script defer src="./assets/site.js"></script>
+  <link rel="stylesheet" href="./assets/style.css?v=2">
+  <script defer src="./assets/site.js?v=2"></script>
   <script defer src="./assets/landscape.js"></script>
 </head>
 <body>
@@ -36,8 +36,7 @@
       <a href="#about" class="brand" aria-label="Wen Jay">WJ<span>.</span></a>
       <nav id="menu">
         <a href="#about" aria-current="location"><span lang="zh-CN">关于我</span><span lang="en">About</span></a>
-        <a href="#research"><span lang="zh-CN">研究兴趣</span><span lang="en">Research</span></a>
-        <a href="#projects"><span lang="zh-CN">精选项目</span><span lang="en">Projects</span></a>
+        <a href="#research"><span lang="zh-CN">研究方向</span><span lang="en">Research</span></a>
         <a href="#education"><span lang="zh-CN">教育经历</span><span lang="en">Education</span></a>
       </nav>
       <div class="tools">
@@ -62,8 +61,6 @@
         <h1 id="name">Wen Jay<span>.</span></h1>
         <p class="role" lang="zh-CN">中国矿业大学<span class="middot">·</span>数据科学与大数据技术本科生</p>
         <p class="role" lang="en">Data Science undergraduate at China University of Mining and Technology</p>
-        <p class="intro" lang="zh-CN">我对大语言模型和数据分析感兴趣，尤其关注模型如何从长文档和表格中找到证据，并在回答中标明出处。</p>
-        <p class="intro" lang="en">I’m interested in language models and data analysis, particularly how models can ground their answers in evidence from long documents and tables.</p>
         <div class="contact">
           <a href="mailto:wen345586@163.com"><svg aria-hidden="true"><use href="#envelope"/></svg>wen345586@163.com</a>
           <span class="divider"></span>
@@ -76,18 +73,8 @@
     </section>
 
     <section class="block" id="research" aria-labelledby="interests-title">
-      <h2 id="interests-title"><span lang="zh-CN">研究兴趣</span><span class="section-en">Research Interests</span></h2>
+      <h2 id="interests-title"><span lang="zh-CN">研究方向</span><span class="section-en">Research Interests</span></h2>
       <div class="interests">
-        <article>
-          <svg viewBox="0 0 48 48" class="diagram" aria-hidden="true">
-            <path d="m6 15 17-9 18 9v18l-18 9-17-9zm0 0 17 9 18-9M23 6v36m0-18L6 33m17-9 18 9"/>
-            <path class="light" d="m6 15 35 18M6 33l35-18M23 6l18 27M6 33 23 6"/>
-            <g><circle cx="6" cy="15" r="3"/><circle cx="6" cy="33" r="3"/><circle cx="23" cy="6" r="3"/><circle cx="41" cy="15" r="3"/><circle cx="41" cy="33" r="3"/><circle cx="23" cy="42" r="3"/><circle class="solid" cx="23" cy="24" r="4"/></g>
-          </svg>
-          <h3><span lang="zh-CN">大语言模型应用</span><span lang="en">Language Models</span></h3>
-          <p lang="zh-CN">探索如何让语言模型调用工具，在多轮任务中保留关键上下文。</p>
-          <p lang="en">How language models use tools and retain the context they need across multiple steps.</p>
-        </article>
         <article>
           <svg viewBox="0 0 48 48" class="diagram" aria-hidden="true">
             <path d="m4 15 20-10 20 10-20 10zM4 24l20 10 20-10M4 33l20 10 20-10"/>
@@ -95,51 +82,21 @@
             <path class="tint" d="m4 15 20-10 20 10-20 10z"/>
             <path d="m14 15 10-5m-5 8 10-5"/>
           </svg>
-          <h3><span lang="zh-CN">检索增强生成</span><span lang="en">Retrieval &amp; Generation</span></h3>
-          <p lang="zh-CN">研究文档切分、语义检索与重排序，让答案能够追溯到原文。</p>
-          <p lang="en">How chunking, semantic search and reranking help trace generated answers back to their sources.</p>
+          <h3><span lang="zh-CN">检索增强生成（RAG）</span><span lang="en">Retrieval-Augmented Generation (RAG)</span></h3>
+          <p lang="zh-CN">语义检索、重排序与上下文构建。</p>
+          <p lang="en">Semantic retrieval, reranking and context construction.</p>
         </article>
         <article>
           <svg viewBox="0 0 48 48" class="diagram" aria-hidden="true">
-            <path class="light" d="M6 6v35h38M6 32h36M6 22h36M6 12h36"/>
-            <path d="M6 41h38M6 5v36m4-8 10-10 8 3L41 9"/>
-            <g><circle cx="10" cy="33" r="2.8"/><circle cx="20" cy="23" r="2.8"/><circle cx="28" cy="26" r="2.8"/><circle cx="41" cy="9" r="3" class="solid"/></g>
-            <path class="light" d="M41 12v29M28 29v12m-8-15v15"/>
+            <path d="m6 15 17-9 18 9v18l-18 9-17-9zm0 0 17 9 18-9M23 6v36m0-18L6 33m17-9 18 9"/>
+            <path class="light" d="m6 15 35 18M6 33l35-18M23 6l18 27M6 33 23 6"/>
+            <g><circle cx="6" cy="15" r="3"/><circle cx="6" cy="33" r="3"/><circle cx="23" cy="6" r="3"/><circle cx="41" cy="15" r="3"/><circle cx="41" cy="33" r="3"/><circle cx="23" cy="42" r="3"/><circle class="solid" cx="23" cy="24" r="4"/></g>
           </svg>
-          <h3><span lang="zh-CN">数据分析</span><span lang="en">Data Analysis</span></h3>
-          <p lang="zh-CN">结合统计方法与可视化，从表格数据中识别趋势、异常与关联。</p>
-          <p lang="en">Using statistics and visualization to identify trends, anomalies and relationships in tabular data.</p>
+          <h3><span lang="zh-CN">Agent-Skill 工作流开发</span><span lang="en">Agent Skill Workflow Development</span></h3>
+          <p lang="zh-CN">智能体技能的封装与复用、多步骤任务编排。</p>
+          <p lang="en">Developing reusable agent skills and orchestrating multi-step tasks.</p>
         </article>
       </div>
-    </section>
-
-    <section class="block" id="projects" aria-labelledby="projects-title">
-      <div class="heading-row">
-        <h2 id="projects-title"><span lang="zh-CN">精选项目</span><span class="section-en"><span class="selected">Selected </span>Projects</span></h2>
-        <a class="more" href="https://github.com/Halcyon-Silvanus?tab=repositories" target="_blank" rel="noopener noreferrer">
-          <span lang="zh-CN">全部仓库</span><span lang="en">All repositories</span><svg class="out" aria-hidden="true"><use href="#outward"/></svg>
-        </a>
-      </div>
-      <a class="project" href="https://github.com/Halcyon-Silvanus/OB_powercontext" target="_blank" rel="noopener noreferrer">
-        <time datetime="2026">2026</time>
-        <div>
-          <h3>PowerContext <span lang="zh-CN">· 文档证据检索</span><span lang="en">· Document Retrieval</span></h3>
-          <p lang="zh-CN">针对财务报表问答，改进 PDF 章节识别与页面检索，保留完整页面供读者核对。</p>
-          <p lang="en">Improved section detection and retrieval for financial reports, preserving full PDF pages so readers can check the evidence.</p>
-        </div>
-        <span class="stack">Python · RAG</span>
-        <svg aria-hidden="true"><use href="#outward"/></svg>
-      </a>
-      <a class="project" href="https://github.com/Halcyon-Silvanus/go-vue-project" target="_blank" rel="noopener noreferrer">
-        <time datetime="2025">2025</time>
-        <div>
-          <h3>Go + Vue <span lang="zh-CN">· 后台管理系统</span><span lang="en">· Admin Dashboard</span></h3>
-          <p lang="zh-CN">用 Vue 构建管理界面，以 Gin 和 GORM 实现后端接口，使用 MySQL 和 Redis 管理数据。</p>
-          <p lang="en">A Vue dashboard backed by a Go API built with Gin and GORM, with MySQL and Redis for storage.</p>
-        </div>
-        <span class="stack">Go · Vue</span>
-        <svg aria-hidden="true"><use href="#outward"/></svg>
-      </a>
     </section>
 
     <section class="block" id="education" aria-labelledby="education-title">
